@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать пост</title>
+    <link rel="stylesheet" href="/css/create.css">
+</head>
+<body>
+    <h1>Создать новый пост</h1>
+    <form action="/api/posts" method="POST" enctype="multipart/form-data">
+        <label for="title">Заголовок:</label>
+        <input type="text" id="title" name="title" required>
+        <br>
+        <label for="content">Содержание:</label>
+        <textarea id="content" name="content" required></textarea>
+        <br>
+        <label for="image">Изображение:</label>
+        <input type="file" id="image" name="image">
+        <br>
+        <label for="file">Файл:</label>
+        <input type="file" id="file" name="file">
+        <br>
+        <button type="submit">Опубликовать</button>
+    </form>
+</body>
+</html> 

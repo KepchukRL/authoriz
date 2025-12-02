@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="/api"><button>ВКонтакте</button></a>
+        <% if (user) { %>
+            <a href="/api/create-post"><button>Создать пост</button></a>
+            <a href="/api/auth/logout"><button>Выйти</button></a>
+        <% } else { %>
+            <a href="/api/auth"><button>Войти/Регистрация</button></a>
+        <% } %>
+    </nav>
+    <h1>Главная страница</h1>
+    <div class="post-list">
+        <% posts.forEach(post => { %>
+            <div class="post">
+                <h2><%= post.title %></h2>
+                <p><%= post.content %></p>
+                <% if (post.image) { %>
+                    <img src="<%= post.image %>" alt="Изображение поста">
+                <% } %>
+                <% if (post.file) { %>
+                    <a href="<%= post.file %>">Скачать файл</a>
+                <% } %>
+                <p class="zzz">Автор: <%= post.User.username %></p>
+            </div>
+        <% }) %>
+    </div>
+</body>
+</html>
